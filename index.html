@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黎家煇 | 開南大學資訊管理系三年級 — Neo-Brutalism 個人網站</title>
+  <!-- Google Fonts: Archivo Black, Space Grotesk, Noto Sans TC (900 + body weights) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS CDN for responsive grid & layout helpers -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       NEO-BRUTALISM DESIGN TOKENS ON :ROOT
+       - Strict zero border-radius, zero gradients, zero transparency
+       - Hard 3px solid #111111 borders and 6px -> 2px press shadows
+       ===================================================================== */
+    :root {
+      --bg-main: #FFDE59;
+      --text-main: #111111;
+      --btn-primary: #FF5757;
+      --card-bg: #FFFFFF;
+      --ink-black: #111111;
+      --accent-yellow: #FFDE59;
+      --accent-cyan: #5CE1E6;
+      --accent-lime: #A6FF66;
+      --accent-coral: #FF5757;
+      --accent-white: #FFFFFF;
+
+      --font-heading: 'Archivo Black', 'Noto Sans TC', sans-serif;
+      --font-body: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      --font-zh-black: 'Noto Sans TC', 'Archivo Black', sans-serif;
+
+      --border-width: 3px;
+      --rule-width: 5px;
+      --shadow-rest: 6px 6px 0px #111111;
+      --shadow-press: 2px 2px 0px #111111;
+    }
+
+    /* Reset & strict no rounded corners / no horizontal overflow */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      background-image: none !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-weight: 500;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .font-zh-heavy {
+      font-family: var(--font-zh-black);
+      font-weight: 900;
+    }
+
+    /* Hero Name: 48px mobile, 96px desktop, tilted 2 degrees */
+    .hero-name-tilt {
+      font-family: var(--font-zh-black);
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1.02;
+      display: inline-block;
+      transform: rotate(2deg);
+      background-color: var(--accent-white);
+      color: var(--ink-black);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: var(--shadow-rest);
+      padding: 10px 18px;
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .hero-name-tilt:hover {
+      transform: rotate(2deg) translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+    }
+
+    @media (min-width: 768px) {
+      .hero-name-tilt {
+        font-size: 96px;
+        line-height: 1.0;
+        padding: 14px 28px;
+      }
+    }
+
+    /* Neo-Brutalism Cards */
+    .nb-card {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: var(--shadow-rest);
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .nb-card:hover {
+      transform: translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+    }
+
+    /* Inverted Black Card with Yellow Text */
+    .nb-card-inverted {
+      background-color: var(--ink-black);
+      color: var(--accent-yellow);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: 6px 6px 0px var(--accent-white);
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .nb-card-inverted:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0px var(--accent-white);
+    }
+
+    /* Primary & Secondary Neo-Brutalism Buttons (Min 44px tap target) */
+    .nb-btn-primary {
+      background-color: var(--btn-primary);
+      color: var(--ink-black);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: var(--shadow-rest);
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-zh-black);
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .nb-btn-primary:hover,
+    .nb-btn-primary:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+      outline: none;
+    }
+
+    .nb-btn-primary:active {
+      transform: translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+    }
+
+    .nb-btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--ink-black);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: var(--shadow-rest);
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-zh-black);
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .nb-btn-secondary:hover,
+    .nb-btn-secondary:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+      outline: none;
+    }
+
+    .nb-btn-secondary.is-active {
+      background-color: var(--accent-cyan);
+    }
+
+    /* Neo-Brutalism Inputs & Textareas (Min 44px height) */
+    .nb-input {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--card-bg);
+      color: var(--ink-black);
+      border: var(--border-width) solid var(--ink-black);
+      box-shadow: var(--shadow-rest);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .nb-input:hover,
+    .nb-input:focus {
+      transform: translate(4px, 4px);
+      box-shadow: var(--shadow-press);
+      outline: none;
+    }
+
+    /* Thick Black Section Dividers */
+    .section-rule {
+      border: 0;
+      border-top: var(--rule-width) solid var(--ink-black);
+      margin: 0;
+      width: 100%;
+    }
+
+    /* Inverted Black Section with Yellow Text */
+    .inverted-section {
+      background-color: var(--ink-black);
+      color: var(--accent-yellow);
+      border-top: var(--rule-width) solid var(--ink-black);
+      border-bottom: var(--rule-width) solid var(--ink-black);
+    }
+
+    /* Sticker hover press */
+    .nb-sticker {
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s steps(2);
+    }
+
+    .nb-sticker:hover {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .nb-sticker:active {
+      transform: translate(4px, 4px);
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Mobile-first 375px+, zero horizontal overflow)
+       ===================================================================== -->
+  <header class="w-full bg-[#FFFFFF] border-b-[5px] border-[#111111]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="#top"
+        class="nb-btn-secondary px-3 py-2 text-sm sm:text-base tracking-tight"
+        aria-label="回到首頁"
+      >
+        <span class="font-display">KAINAN IM // 03</span>
+      </a>
+
+      <nav aria-label="主要導覽" class="flex flex-wrap items-center gap-2">
+        <a href="#about" class="nb-btn-secondary px-3 py-2 text-sm">關於我</a>
+        <a href="#skills" class="nb-btn-secondary px-3 py-2 text-sm">資管專長</a>
+        <a href="#projects" class="nb-btn-secondary px-3 py-2 text-sm">作品集</a>
+        <a href="#contact" class="nb-btn-primary px-3 py-2 text-sm">聯絡我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="w-full">
+    <!-- =====================================================================
+         HERO SECTION (Tilted 2deg 48px mobile / 96px desktop name + Photo)
+         ===================================================================== -->
+    <section class="w-full bg-[#FFDE59] px-4 py-8 md:py-14 relative">
+      <div class="max-w-6xl mx-auto">
+        <!-- Sticker Row Top -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="bg-[#5CE1E6] border-[3px] border-[#111111] px-3 py-1.5 font-zh-heavy text-sm shadow-[6px_6px_0px_#111111]">
+            開南大學 • 資訊管理系三年級
+          </div>
+
+          <!-- Star Sticker SVG -->
+          <button
+            type="button"
+            id="starStickerBtn"
+            class="nb-sticker"
+            title="點擊切換貼紙驚喜！"
+            aria-label="星星貼紙互動按鈕"
+          >
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon
+                points="32,4 40,22 60,24 45,37 50,57 32,47 14,57 19,37 4,24 24,22"
+                fill="#FF5757"
+                stroke="#111111"
+                stroke-width="4"
+                stroke-linejoin="miter"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Column: Huge Tilted Name & Exact User Intro -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h1 class="hero-name-tilt">黎家煇</h1>
+            </div>
+
+            <!-- Exact user sentence preserved cleanly -->
+            <div class="nb-card p-4 sm:p-5">
+              <p class="font-zh-heavy text-lg sm:text-2xl text-[#111111] leading-snug">
+                我是開南大學資訊管理系三年級，我的名字是黎家煇，幫我放一個照片
+              </p>
+            </div>
+
+            <!-- Action Buttons + Arrow Sticker -->
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#projects" class="nb-btn-primary px-5 py-3 text-base">
+                查看專案作品
+              </a>
+              <label for="photoUploadInput" class="nb-btn-secondary px-5 py-3 text-base cursor-pointer">
+                更換我的照片
+              </label>
+
+              <!-- Arrow Sticker SVG -->
+              <span class="nb-sticker" aria-hidden="true">
+                <svg width="64" height="44" viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M4 16H44V6L68 24L44 42V32H4V16Z"
+                    fill="#A6FF66"
+                    stroke="#111111"
+                    stroke-width="4"
+                    stroke-linejoin="miter"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Sticker Feedback Banner -->
+            <div
+              id="stickerBanner"
+              class="hidden bg-[#FFFFFF] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] px-4 py-2.5 font-zh-heavy text-sm sm:text-base"
+            >
+              ★ 黎家煇大三衝刺中！資料庫、系統分析與前端介面通通拿下！
+            </div>
+          </div>
+
+          <!-- Right Column: Framed Photo Slot + Upload Control -->
+          <div class="lg:col-span-5">
+            <div class="nb-card p-4">
+              <div class="flex items-center justify-between border-b-[3px] border-[#111111] pb-2 mb-3">
+                <span class="font-zh-heavy text-sm sm:text-base">PHOTO // 黎家煇肖像框</span>
+                <span class="bg-[#FFDE59] border-[2px] border-[#111111] px-2 py-0.5 font-display text-xs">
+                  3:4 PORTRAIT
+                </span>
+              </div>
+
+              <!-- Photo Container (Default Neo-Brutalism Portrait Graphic + Swappable User Image) -->
+              <div
+                id="photoFrameBox"
+                class="w-full aspect-[4/4] bg-[#5CE1E6] border-[3px] border-[#111111] flex items-center justify-center overflow-hidden relative"
+              >
+                <!-- Default crisp vector portrait illustration -->
+                <svg
+                  id="defaultPortraitSvg"
+                  viewBox="0 0 320 320"
+                  class="w-full h-full object-cover"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="黎家煇 Neo-Brutalism 風格人像插畫"
+                >
+                  <!-- Background blocks -->
+                  <rect x="0" y="0" width="320" height="320" fill="#5CE1E6" />
+                  <rect x="20" y="20" width="84" height="84" fill="#FFDE59" stroke="#111111" stroke-width="4" />
+                  <polygon points="240,28 296,28 296,84" fill="#FF5757" stroke="#111111" stroke-width="4" />
+                  <!-- Shoulders / Jacket -->
+                  <rect
+                    x="56"
+                    y="206"
+                    width="208"
+                    height="114"
+                    fill="#FFFFFF"
+                    stroke="#111111"
+                    stroke-width="5"
+                  />
+                  <polygon
+                    points="132,206 188,206 160,274"
+                    fill="#FF5757"
+                    stroke="#111111"
+                    stroke-width="4"
+                  />
+                  <!-- Neck -->
+                  <rect
+                    x="136"
+                    y="168"
+                    width="48"
+                    height="44"
+                    fill="#FFCC99"
+                    stroke="#111111"
+                    stroke-width="4"
+                  />
+                  <!-- Head -->
+                  <rect
+                    x="96"
+                    y="68"
+                    width="128"
+                    height="112"
+                    fill="#FFCC99"
+                    stroke="#111111"
+                    stroke-width="5"
+                  />
+                  <!-- Hair block -->
+                  <rect
+                    x="92"
+                    y="54"
+                    width="136"
+                    height="32"
+                    fill="#111111"
+                  />
+                  <rect
+                    x="92"
+                    y="74"
+                    width="20"
+                    height="44"
+                    fill="#111111"
+                  />
+                  <!-- Glasses / Eyes -->
+                  <rect
+                    x="110"
+                    y="108"
+                    width="40"
+                    height="26"
+                    fill="#FFFFFF"
+                    stroke="#111111"
+                    stroke-width="4"
+                  />
+                  <rect
+                    x="170"
+                    y="108"
+                    width="40"
+                    height="26"
+                    fill="#FFFFFF"
+                    stroke="#111111"
+                    stroke-width="4"
+                  />
+                  <line x1="150" y1="120" x2="170" y2="120" stroke="#111111" stroke-width="4" />
+                  <rect x="126" y="116" width="10" height="10" fill="#111111" />
+                  <rect x="186" y="116" width="10" height="10" fill="#111111" />
+                  <!-- Mouth -->
+                  <rect
+                    x="136"
+                    y="150"
+                    width="48"
+                    height="12"
+                    fill="#FF5757"
+                    stroke="#111111"
+                    stroke-width="3"
+                  />
+                </svg>
+
+                <!-- Uploaded Photo Element -->
+                <img
+                  id="uploadedPhotoImg"
+                  src=""
+                  alt="黎家煇上傳的照片"
+                  class="hidden w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- File input for real photo placement -->
+              <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                <input
+                  id="photoUploadInput"
+                  type="file"
+                  accept="image/*"
+                  class="nb-input text-xs sm:text-sm py-2 cursor-pointer"
+                  aria-label="選擇照片檔案"
+                />
+                <button
+                  type="button"
+                  id="resetPhotoBtn"
+                  class="nb-btn-secondary px-3 py-2 text-xs sm:text-sm shrink-0"
+                >
+                  還原插畫
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         SECTION 1: ABOUT (Color Block #FFFFFF + Thick Rules)
+         ===================================================================== -->
+    <section id="about" class="w-full bg-[#FFFFFF] px-4 py-10 md:py-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="bg-[#FFDE59] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] px-4 py-2">
+            <h2 class="text-2xl sm:text-4xl font-zh-heavy">01 // 關於黎家煇</h2>
+          </div>
+
+          <span class="nb-sticker" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon
+                points="32,4 40,22 60,24 45,37 50,57 32,47 14,57 19,37 4,24 24,22"
+                fill="#FFDE59"
+                stroke="#111111"
+                stroke-width="4"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="nb-card p-5 bg-[#FFDE59]">
+            <p class="font-display text-sm mb-2">UNIVERSITY & MAJOR</p>
+            <h3 class="font-zh-heavy text-xl mb-2">開南大學 資訊管理系</h3>
+            <p class="text-sm sm:text-base">
+              目前就讀資訊管理系三年級，結合商業流程分析、資料庫設計與網頁應用程式開發，致力打造實用且直覺的數位系統。
+            </p>
+          </article>
+
+          <article class="nb-card p-5 bg-[#5CE1E6]">
+            <p class="font-display text-sm mb-2">CORE MINDSET</p>
+            <h3 class="font-zh-heavy text-xl mb-2">動手做 • 講邏輯 • 重實戰</h3>
+            <p class="text-sm sm:text-base">
+              從課堂專題到自主練習，習慣把複雜的需求拆解成清楚的資料表與互動介面，用高對比、高效率的方式解決問題。
+            </p>
+          </article>
+
+          <article class="nb-card p-5 bg-[#A6FF66]">
+            <p class="font-display text-sm mb-2">JUNIOR YEAR GOAL</p>
+            <h3 class="font-zh-heavy text-xl mb-2">專題開發與實習準備</h3>
+            <p class="text-sm sm:text-base">
+              大三階段積極累積前後端開發、SQL 查詢優化與系統分析經驗，準備迎接企業實習與畢業專題挑戰。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: INVERTED BLACK SECTION WITH YELLOW TEXT (#111111 / #FFDE59)
+         ===================================================================== -->
+    <section id="skills" class="inverted-section w-full px-4 py-10 md:py-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="bg-[#FF5757] text-[#111111] border-[3px] border-[#FFDE59] shadow-[6px_6px_0px_#FFDE59] px-4 py-2">
+            <h2 class="text-2xl sm:text-4xl font-zh-heavy">02 // 資管核心能力（反轉黑底黃字區）</h2>
+          </div>
+
+          <!-- Arrow Sticker -->
+          <span class="nb-sticker" aria-hidden="true">
+            <svg width="60" height="40" viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M4 16H44V6L68 24L44 42V32H4V16Z"
+                fill="#FFDE59"
+                stroke="#FFDE59"
+                stroke-width="3"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="nb-card-inverted p-5">
+            <div class="font-display text-2xl mb-2">01 / WEB</div>
+            <h3 class="font-zh-heavy text-lg mb-2">前端與響應式介面</h3>
+            <p class="text-sm">
+              HTML5、CSS3、JavaScript、Tailwind CSS，熟悉行動裝置優先（375px+）與互動元件設計。
+            </p>
+          </div>
+
+          <div class="nb-card-inverted p-5">
+            <div class="font-display text-2xl mb-2">02 / DB & SQL</div>
+            <h3 class="font-zh-heavy text-lg mb-2">資料庫規劃與查詢</h3>
+            <p class="text-sm">
+              ER Model 實體關聯圖、正規化設計、MySQL / SQL 語法撰寫與資料表結構整理。
+            </p>
+          </div>
+
+          <div class="nb-card-inverted p-5">
+            <div class="font-display text-2xl mb-2">03 / SA & MIS</div>
+            <h3 class="font-zh-heavy text-lg mb-2">系統分析與管理</h3>
+            <p class="text-sm">
+              需求訪談、流程圖繪製、使用者故事拆解與資訊系統導入邏輯思考。
+            </p>
+          </div>
+
+          <div class="nb-card-inverted p-5">
+            <div class="font-display text-2xl mb-2">04 / LOGIC</div>
+            <h3 class="font-zh-heavy text-lg mb-2">程式邏輯與除錯</h3>
+            <p class="text-sm">
+              具備 Python / JavaScript 基礎程式邏輯、表單驗證處理與問題排查能力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: PROJECTS WITH FILTERING (#FFDE59 Background)
+         ===================================================================== -->
+    <section id="projects" class="w-full bg-[#FFDE59] px-4 py-10 md:py-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+          <div class="bg-[#FFFFFF] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] px-4 py-2">
+            <h2 class="text-2xl sm:text-4xl font-zh-heavy">03 // 課堂與練習專案</h2>
+          </div>
+
+          <!-- Filter Buttons (44px+ height) -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="專案分類篩選">
+            <button type="button" class="nb-btn-secondary px-4 py-2 text-sm is-active" data-filter="all">
+              全部專案
+            </button>
+            <button type="button" class="nb-btn-secondary px-4 py-2 text-sm" data-filter="web">
+              網頁開發
+            </button>
+            <button type="button" class="nb-btn-secondary px-4 py-2 text-sm" data-filter="db">
+              資料庫 / 系統
+            </button>
+          </div>
+        </div>
+
+        <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article class="nb-card p-5 flex flex-col justify-between" data-category="web">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-[#FF5757] border-[2px] border-[#111111] px-2.5 py-0.5 font-display text-xs">
+                  WEB APP
+                </span>
+                <span class="font-display text-xs">2026</span>
+              </div>
+              <h3 class="font-zh-heavy text-xl mb-2">校園活動與社團資訊看板</h3>
+              <p class="text-sm mb-4">
+                針對開南大學同學設計的活動整理與快速查詢介面，強化手機版操作體驗與分類篩選效率。
+              </p>
+            </div>
+            <div class="border-t-[3px] border-[#111111] pt-3 font-display text-xs">
+              HTML • CSS • JAVASCRIPT
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="nb-card p-5 flex flex-col justify-between" data-category="db">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-[#5CE1E6] border-[2px] border-[#111111] px-2.5 py-0.5 font-display text-xs">
+                  DATABASE
+                </span>
+                <span class="font-display text-xs">2026</span>
+              </div>
+              <h3 class="font-zh-heavy text-xl mb-2">小型門市庫存與訂單資料庫模型</h3>
+              <p class="text-sm mb-4">
+                規劃商品、會員、訂單與進銷貨資料表關聯，搭配 SQL 報表查詢統計熱銷品項與庫存警示。
+              </p>
+            </div>
+            <div class="border-t-[3px] border-[#111111] pt-3 font-display text-xs">
+              ERD • SQL • SYSTEM ANALYSIS
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="nb-card p-5 flex flex-col justify-between" data-category="web">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-[#A6FF66] border-[2px] border-[#111111] px-2.5 py-0.5 font-display text-xs">
+                  UI / FRONTEND
+                </span>
+                <span class="font-display text-xs">2026</span>
+              </div>
+              <h3 class="font-zh-heavy text-xl mb-2">Neo-Brutalism 個人履歷實驗站</h3>
+              <p class="text-sm mb-4">
+                以高對比色塊、硬邊陰影與粗黑框線打造的個人展示頁，支援即時更換個人照片與互動回饋。
+              </p>
+            </div>
+            <div class="border-t-[3px] border-[#111111] pt-3 font-display text-xs">
+              NEO-BRUTALISM • RESPONSIVE
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- =====================================================================
+         SECTION 4: CONTACT FORM (#FFFFFF Background)
+         ===================================================================== -->
+    <section id="contact" class="w-full bg-[#FFFFFF] px-4 py-10 md:py-14">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-[#5CE1E6] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] px-4 py-2 inline-block mb-6">
+          <h2 class="text-2xl sm:text-4xl font-zh-heavy">04 // 聯絡黎家煇</h2>
+        </div>
+
+        <div class="nb-card p-5 sm:p-8 bg-[#FFDE59]">
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block font-zh-heavy text-sm sm:text-base mb-2">
+                  你的稱呼 *
+                </label>
+                <input
+                  id="senderName"
+                  name="senderName"
+                  type="text"
+                  required
+                  placeholder="例如：王小明 / 實習招募小組"
+                  class="nb-input"
+                />
+              </div>
+
+              <div>
+                <label for="senderEmail" class="block font-zh-heavy text-sm sm:text-base mb-2">
+                  聯絡信箱 *
+                </label>
+                <input
+                  id="senderEmail"
+                  name="senderEmail"
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  class="nb-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block font-zh-heavy text-sm sm:text-base mb-2">
+                訊息內容 *
+              </label>
+              <textarea
+                id="senderMessage"
+                name="senderMessage"
+                rows="4"
+                required
+                placeholder="想聊專題合作、課業交流或實習機會嗎？寫在這裡！"
+                class="nb-input"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button type="submit" class="nb-btn-primary px-6 py-3 text-base">
+                送出訊息
+              </button>
+
+              <span class="nb-sticker" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon
+                    points="32,4 40,22 60,24 45,37 50,57 32,47 14,57 19,37 4,24 24,22"
+                    fill="#FF5757"
+                    stroke="#111111"
+                    stroke-width="4"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <!-- Form Status Box (No native alert/confirm) -->
+            <div
+              id="formFeedback"
+              role="status"
+              aria-live="polite"
+              class="hidden bg-[#FFFFFF] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] p-4 font-zh-heavy text-sm sm:text-base"
+            ></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="w-full bg-[#111111] text-[#FFDE59] border-t-[5px] border-[#111111] px-4 py-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="font-zh-heavy text-base sm:text-lg">
+        黎家煇 • 開南大學資訊管理系三年級
+      </div>
+      <div class="font-display text-xs sm:text-sm">
+        NEO-BRUTALISM PORTFOLIO // BUILT FOR 375PX+
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE JAVASCRIPT (Photo Upload, Project Filter, Contact Form)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Photo upload & reset handler
+      const photoUploadInput = document.getElementById('photoUploadInput');
+      const uploadedPhotoImg = document.getElementById('uploadedPhotoImg');
+      const defaultPortraitSvg = document.getElementById('defaultPortraitSvg');
+      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+      if (photoUploadInput && uploadedPhotoImg && defaultPortraitSvg) {
+        photoUploadInput.addEventListener('change', function (event) {
+          try {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+              return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+              if (loadEvent.target && typeof loadEvent.target.result === 'string') {
+                uploadedPhotoImg.src = loadEvent.target.result;
+                uploadedPhotoImg.classList.remove('hidden');
+                defaultPortraitSvg.classList.add('hidden');
+              }
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            console.error('照片載入失敗：', err);
+          }
+        });
+      }
+
+      if (resetPhotoBtn && uploadedPhotoImg && defaultPortraitSvg && photoUploadInput) {
+        resetPhotoBtn.addEventListener('click', function () {
+          uploadedPhotoImg.src = '';
+          uploadedPhotoImg.classList.add('hidden');
+          defaultPortraitSvg.classList.remove('hidden');
+          photoUploadInput.value = '';
+        });
+      }
+
+      // 2. Star sticker interactive toggle
+      const starStickerBtn = document.getElementById('starStickerBtn');
+      const stickerBanner = document.getElementById('stickerBanner');
+      if (starStickerBtn && stickerBanner) {
+        starStickerBtn.addEventListener('click', function () {
+          stickerBanner.classList.toggle('hidden');
+        });
+      }
+
+      // 3. Project filter buttons
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const projectCards = document.querySelectorAll('#projectGrid [data-category]');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+
+          projectCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || category === selectedFilter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Contact form validation & feedback box
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          try {
+            const nameVal = document.getElementById('senderName').value.trim();
+            const emailVal = document.getElementById('senderEmail').value.trim();
+            const messageVal = document.getElementById('senderMessage').value.trim();
+
+            formFeedback.classList.remove('hidden');
+
+            if (!nameVal || !emailVal || !messageVal) {
+              formFeedback.style.backgroundColor = '#FF5757';
+              formFeedback.textContent = '請完整填寫你的稱呼、聯絡信箱與訊息內容！';
+              return;
+            }
+
+            formFeedback.style.backgroundColor = '#A6FF66';
+            formFeedback.textContent =
+              '已收到 ' + nameVal + ' 的訊息！黎家煇會盡快透過 ' + emailVal + ' 與你聯繫。';
+            contactForm.reset();
+          } catch (err) {
+            console.error('表單送出發生錯誤：', err);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
